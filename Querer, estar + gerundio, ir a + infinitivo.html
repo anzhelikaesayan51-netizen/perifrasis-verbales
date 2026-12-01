@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Querer, estar + gerundio, ir a + infinitivo</title>
+<style>
+:root{--bg:#fbf6ea;--card:#fff;--ink:#2a2420;--mut:#7a6f64;--line:#e3d6bb;--acc:#c8472b;--band:#f6e4a8;--ok:#2e8b57;--bad:#c0392b;--slot:#fff7dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a16;--card:#2a2620;--ink:#f1e9d8;--mut:#b3a893;--line:#4a4136;--acc:#ff8a65;--band:#4a3f1e;--ok:#5fcf8f;--bad:#ff7b6b;--slot:#3a3427;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a16;--card:#2a2620;--ink:#f1e9d8;--mut:#b3a893;--line:#4a4136;--acc:#ff8a65;--band:#4a3f1e;--ok:#5fcf8f;--bad:#ff7b6b;--slot:#3a3427;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito","Trebuchet MS",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 14px 60px}
+h1{font-family:"Fredoka","Trebuchet MS",sans-serif;font-size:1.7rem;margin:.2em 0 .1em}
+h2{font-family:"Fredoka","Trebuchet MS",sans-serif;font-size:1.25rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:22px}
+.big{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;margin-right:8px;font-family:"Fredoka",sans-serif}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--band);border-radius:14px;padding:10px;margin:12px 0;min-height:64px}
+.ic{width:52px;height:52px;display:grid;place-items:center;font-size:30px;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:grab;user-select:none;touch-action:none}
+.ic.sel{outline:3px solid var(--acc)}
+.ic.drag{opacity:.4}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px dashed var(--line)}
+.av{font-size:34px;width:46px;text-align:center}
+.say{flex:1 1 220px}
+.slots{display:flex;gap:6px}
+.slot{width:56px;height:56px;border:2px dashed var(--mut);border-radius:12px;display:grid;place-items:center;background:var(--slot)}
+.slot.over{border-color:var(--acc);background:var(--band)}
+.slot.ok{border:2px solid var(--ok)}.slot.bad{border:2px solid var(--bad)}
+.slot .ic{width:48px;height:48px;border:0;background:transparent}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:0;border-bottom:2px solid var(--mut);padding:4px 6px;width:100%;min-width:150px;border-radius:6px 6px 0 0}
+input.ok{border-bottom-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+input.bad{border-bottom-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.ans{flex:1 1 200px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--acc);color:#fff}
+button.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,.ic:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{font-weight:700}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{padding:6px 5px;text-align:center;border-bottom:1px solid var(--line)}
+tr.b td{background:var(--band)}
+th.hoy,td.hoy{box-shadow:inset 0 0 0 2px var(--acc)}
+.pr{padding:12px 0;border-top:1px dashed var(--line)}
+.pr .l{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pr label{font-size:.85rem;color:var(--mut);display:block;margin-top:6px}
+.hint{font-size:.85rem;color:var(--mut);margin-top:3px;display:none}
+.hint.on{display:block}
+.eg{color:var(--acc);font-weight:700}
+.page{display:none}.page.on{display:block}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.nav{display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px dashed var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>¡A practicar!</h1>
+<p class="sub">Actividades en español rioplatense neutro: <b>querer + infinitivo</b>, <b>estar + gerundio</b> e <b>ir a + infinitivo</b>.</p>
+
+<div class="tabs" role="tablist"><button id="tab1" class="on" role="tab">Ejercicio 1</button><button id="tab2" role="tab">Ejercicio 2</button></div>
+<section class="page on" id="p1">
+<h2><span class="big">1</span>Relacioná a cada personaje con las actividades</h2>
+<p class="sub">Arrastrá los dibujos hasta cada frase (o tocá un dibujo y después el casillero). Cada persona necesita dos. Después completá con “querer + infinitivo”.</p>
+<div class="pool" id="pool" aria-label="Dibujos disponibles"></div>
+<div id="ex1"></div>
+<div class="btns"><button id="ck1">Comprobar</button><button class="g" id="sh1">Ver ideas</button><button class="g" id="rs1">Reiniciar</button><span class="msg" id="m1" role="status"></span></div>
+<div class="nav"><span></span><button id="go2">Siguiente: ejercicio 2 ›</button></div>
+</section>
+
+<section class="page" id="p2">
+<h2><span class="big">2</span>Mirá las agendas</h2>
+<p class="sub">Hoy es <b>lunes</b>. Explicá qué están haciendo ahora y qué van a hacer durante la semana, con “estar + gerundio” e “ir a + infinitivo”.</p>
+<p class="eg">Por ejemplo: “Ahora, Carolina está haciendo yoga y el jueves va a jugar al fútbol”.</p>
+<div class="tw"><table id="tb"></table></div>
+<div id="ex2"></div>
+<div class="btns"><button id="ck2">Comprobar</button><button class="g" id="sh2">Ver ideas</button><button class="g" id="rs2">Reiniciar</button><span class="msg" id="m2" role="status"></span></div>
+<div class="nav"><button class="g" id="go1">‹ Ejercicio 1</button><span></span></div>
+</section>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+/* ---------- Ejercicio 1 ---------- */
+const icons={para:"🪂",esqui:"⛷️",guit:"🎸",conc:"🎤",fant:"👻",libro:"📚",perro:"🐶",vet:"🩺",pag:"🏯",mal:"🧳",play:"▶️",premio:"🏆"};
+const names={para:"paracaídas",esqui:"esquí",guit:"guitarra",conc:"concierto",fant:"fantasma",libro:"libros",perro:"perro",vet:"veterinario",pag:"templo",mal:"valija",play:"video",premio:"premio"};
+const P1=[
+{av:"🧑‍🎤",a:"Me gustan los deportes de riesgo, quiero",ok:["para","esqui"],ej:"tirarme en paracaídas / esquiar"},
+{av:"👩‍🎤",a:"Me encanta la música, quiero",ok:["guit","conc"],ej:"ir a un concierto de ACDC",pre:"ir a un concierto de ACDC"},
+{av:"🧔",a:"Me encantan las historias de miedo, quiero",ok:["fant","libro"],ej:"leer libros de terror / ver una película de terror"},
+{av:"👩‍🦰",a:"Me apasionan los animales, quiero",ok:["perro","vet"],ej:"adoptar un perro / estudiar veterinaria"},
+{av:"🧑‍🦱",a:"Me interesa la cultura oriental, quiero",ok:["pag","mal"],ej:"viajar a Japón / visitar un templo"},
+{av:"👨‍🦰",a:"Me encantan las series, quiero",ok:["play","premio"],ej:"ver una serie nueva / ir a la entrega de los premios"}];
+let sel=null,dragId=null;
+function mkIc(k){const d=document.createElement("div");d.className="ic";d.draggable=true;d.dataset.k=k;d.textContent=icons[k];d.tabIndex=0;d.title=names[k];d.setAttribute("role","button");d.setAttribute("aria-label",names[k]);
+ d.addEventListener("dragstart",e=>{dragId=k;e.dataTransfer.setData("text/plain",k);d.classList.add("drag")});
+ d.addEventListener("dragend",()=>d.classList.remove("drag"));
+ d.addEventListener("click",e=>{e.stopPropagation();pick(d)});
+ d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(d)}});
+ return d}
+function pick(d){const was=d.classList.contains("sel");$$(".ic.sel").forEach(x=>x.classList.remove("sel"));if(!was){d.classList.add("sel");sel=d}else sel=null}
+function find(k){return $$(".ic").find(x=>x.dataset.k===k)}
+function put(slot,k){const el=find(k);if(!el)return;const old=slot.firstElementChild;if(old&&old!==el)$("#pool").appendChild(old);slot.appendChild(el);el.classList.remove("sel");sel=null;slot.classList.remove("ok","bad")}
+function build1(){const pool=$("#pool");pool.innerHTML="";const ks=Object.keys(icons).sort(()=>Math.random()-.5);ks.forEach(k=>pool.appendChild(mkIc(k)));
+ const ex=$("#ex1");ex.innerHTML="";
+ P1.forEach((p,i)=>{const r=document.createElement("div");r.className="row";
+  r.innerHTML=`<div class="av">${p.av}</div><div class="say">“${p.a}…”</div><div class="slots"><div class="slot" data-i="${i}"></div><div class="slot" data-i="${i}"></div></div><div class="ans"><input type="text" id="t${i}" placeholder="…completá la frase" value="${p.pre||""}" autocomplete="off"><div class="hint" id="h${i}">Idea: ${p.ej}</div></div>`;
+  ex.appendChild(r)});
+ $$(".slot").forEach(s=>{s.addEventListener("dragover",e=>{e.preventDefault();s.classList.add("over")});s.addEventListener("dragleave",()=>s.classList.remove("over"));
+  s.addEventListener("drop",e=>{e.preventDefault();s.classList.remove("over");put(s,e.dataTransfer.getData("text/plain")||dragId)});
+  s.addEventListener("click",()=>{if(sel)put(s,sel.dataset.k);else if(s.firstElementChild){$("#pool").appendChild(s.firstElementChild)}})});
+ pool.addEventListener("dragover",e=>e.preventDefault());
+ pool.addEventListener("drop",e=>{e.preventDefault();const el=find(e.dataTransfer.getData("text/plain")||dragId);if(el)pool.appendChild(el)});
+ pool.onclick=()=>{if(sel){pool.appendChild(sel);sel.classList.remove("sel");sel=null}};
+ $("#m1").textContent=""}
+$("#ck1").onclick=()=>{let good=0,tot=P1.length*3;
+ P1.forEach((p,i)=>{const sl=$$(`.slot[data-i="${i}"]`);const got=sl.map(s=>s.firstElementChild?.dataset.k).filter(Boolean);
+  sl.forEach(s=>{const k=s.firstElementChild?.dataset.k;s.classList.remove("ok","bad");if(k){const y=p.ok.includes(k)&&got.indexOf(k)===sl.indexOf(s)||p.ok.includes(k);s.classList.add(y?"ok":"bad");if(y)good++}});
+  const t=$("#t"+i),v=norm(t.value.trim()),first=v.split(/\s+/)[0]||"";const y=/(ar|er|ir|arme|erme|irme|arse|erse|irse|arlo|erlo|irlo)$/.test(first)&&v.length>4;
+  t.classList.remove("ok","bad");t.classList.add(y?"ok":"bad");if(y)good++});
+ $("#m1").textContent=good===tot?"¡Excelente! Todo correcto 🎉":`Vas ${good} de ${tot}. Revisá lo marcado en rojo (la frase debe empezar con un infinitivo).`};
+$("#sh1").onclick=()=>$$("#ex1 .hint").forEach(h=>h.classList.toggle("on"));
+$("#rs1").onclick=build1;
+
+/* ---------- Ejercicio 2 ---------- */
+const D=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const P2=[
+{n:"Carolina",av:"👩",ag:{0:"Yoga",3:"Partido de fútbol",6:"Comida familiar"},now:/haciendo yoga/,fut:[/(jugar|partido).*futbol|futbol/,/(comida|comer|almorzar).*famil|famil/],ej:"Ahora, Carolina está haciendo yoga; el jueves va a jugar al fútbol y el domingo va a almorzar con su familia."},
+{n:"Julián",av:"🧑",ag:{0:"Karaoke",3:"Peluquería",5:"Firma de autógrafos"},now:/cantando|karaoke/,fut:[/peluquer|cortar|pelo/,/firm|autograf/],ej:"Ahora, Julián está cantando en un karaoke; el jueves va a ir a la peluquería y el sábado va a firmar autógrafos."},
+{n:"Diego",av:"🧔",ag:{0:"Compras",2:"Gimnasio",6:"Cita con Mónica"},now:/comprando|haciendo (las )?compras/,fut:[/gimnasio|entren|gimnasia/,/monica|cita/],ej:"Ahora, Diego está haciendo compras; el miércoles va a ir al gimnasio y el domingo va a tener una cita con Mónica."},
+{n:"Sofía",av:"👩‍🦰",ag:{0:"Limpieza",3:"Doctor",5:"Excursión"},now:/limpiando|haciendo (la )?limpieza/,fut:[/medic|doctor/,/excursi/],ej:"Ahora, Sofía está limpiando; el jueves va a ir al médico y el sábado va a hacer una excursión."},
+{n:"Mateo",av:"🧑‍🦱",ag:{0:"Exposición",2:"Teatro",6:"Paseo por la ciudad"},now:/exposici/,fut:[/teatro/,/pase/],ej:"Ahora, Mateo está en una exposición (viendo una exposición); el miércoles va a ir al teatro y el domingo va a pasear por la ciudad."},
+{n:"Camila",av:"👨‍🦰",ag:{0:"Correos",3:"Llamada a la familia",6:"Supermercado"},now:/correo/,fut:[/llam/,/supermercado|compras/],ej:"Ahora, Camila está yendo al correo; el jueves va a llamar a su familia y el domingo va a ir al supermercado."}];
+function build2(){
+ $("#tb").innerHTML="<tr><th></th>"+D.map((d,i)=>`<th class="${i?"":"hoy"}">${d}</th>`).join("")+"</tr>"+P2.map((p,j)=>`<tr class="${j%2?"":"b"}"><td title="${p.n}" style="font-size:26px">${p.av}</td>`+D.map((d,i)=>`<td class="${i?"":"hoy"}">${p.ag[i]||""}</td>`).join("")+"</tr>").join("");
+ $("#ex2").innerHTML=P2.map((p,j)=>`<div class="pr"><div class="l"><span class="av">${p.av}</span><b>${p.n}</b></div>
+ <label for="n${j}">Ahora (lunes), ${p.n} está…</label><input type="text" id="n${j}" placeholder="haciendo…" autocomplete="off">
+ <label for="f${j}">Durante la semana, ${p.n} va a… (con los días)</label><input type="text" id="f${j}" placeholder="el jueves va a… y el domingo va a…" autocomplete="off">
+ <div class="hint" id="g${j}">Idea: ${p.ej}</div></div>`).join("");
+ $("#m2").textContent=""}
+$("#ck2").onclick=()=>{let good=0,tot=P2.length*2;
+ P2.forEach((p,j)=>{const a=$("#n"+j),b=$("#f"+j);const va=norm(a.value),vb=norm(b.value);
+  const y1=(/ndo/.test(va)||p.now.source==="exposici")&&p.now.test(va);
+  const y2=/va(n)? a /.test(vb)&&p.fut.every(r=>r.test(vb))&&/lunes|martes|miercoles|jueves|viernes|sabado|domingo/.test(vb);
+  a.className=y1?"ok":"bad";b.className=y2?"ok":"bad";good+=(y1?1:0)+(y2?1:0)});
+ $("#m2").textContent=good===tot?"¡Perfecto! 🎉":`Vas ${good} de ${tot}. Usá “está + gerundio” y “va a + infinitivo”, con el día.`};
+$("#sh2").onclick=()=>$$("#ex2 .hint").forEach(h=>h.classList.toggle("on"));
+$("#rs2").onclick=build2;
+function show(n){[1,2].forEach(i=>{$("#p"+i).classList.toggle("on",i===n);$("#tab"+i).classList.toggle("on",i===n)});window.scrollTo(0,0)}
+$("#tab1").onclick=$("#go1").onclick=()=>show(1);
+$("#tab2").onclick=$("#go2").onclick=()=>show(2);
+build1();build2();
+</script>
+</body>
+</html>
